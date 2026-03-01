@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spin the Wheel — ID Picker</title>
+    <meta name="description"
+        content="Spin the wheel to randomly select a register ID. Selected IDs are removed until restart." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Confetti canvas layer -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <h1>🎯 Spin the Wheel</h1>
+        <p class="subtitle">Random Register ID Picker</p>
+    </header>
+
+    <main>
+        <!-- display result above wheel -->
+        <div id="current-selection" class="current-selection"></div>
+        <div class="wheel-section">
+            <!-- Pointer / arrow -->
+            <div class="pointer"></div>
+            <!-- Wheel canvas -->
+            <canvas id="wheel-canvas" width="580" height="580"></canvas>
+            <!-- Center circle overlay -->
+            <div class="center-circle">
+                <span id="center-text">SPIN</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="spin-btn" class="btn btn-spin">
+                <span class="btn-icon">🎰</span> Spin the Wheel
+            </button>
+            <button id="restart-btn" class="btn btn-restart">
+                <span class="btn-icon">🔄</span> Restart
+            </button>
+            <div class="counter">
+                <span id="remaining">60</span> / <span id="total">60</span> students remaining
+            </div>
+        </div>
+
+        <!-- Winner popup -->
+        <div id="winner-popup" class="winner-popup hidden">
+            <div class="winner-popup-content">
+                <div class="winner-label">🎉 Selected!</div>
+                <div id="winner-id" class="winner-id"></div>
+                <div id="winner-name" class="winner-name"></div>
+                <button id="close-popup" class="btn btn-close">OK</button>
+            </div>
+        </div>
+
+        <!-- History sidebar -->
+        <aside class="history-panel">
+            <h2>📜 Selection History</h2>
+            <ul id="history-list"></ul>
+            <p id="history-empty" class="history-empty">No selections yet. Spin the wheel!</p>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
